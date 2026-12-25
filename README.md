@@ -50,8 +50,10 @@
 
 ## 本機預覽
 
+在這個 repo 的資料夾裡執行：
+
 ```powershell
-python -m http.server 8930 --bind 127.0.0.1 --directory D:/Claude/Claude-work/ncut-english
+python -m http.server 8930 --bind 127.0.0.1
 ```
 
 然後打開 <http://127.0.0.1:8930/>。
@@ -153,10 +155,10 @@ DATA.filter(d => !d.tr).map(d => d.id)
 
 GitHub Pages：repo `kungmengchien0814/ncut-english`（main 分支根目錄），網址 `https://kungmengchien.uk/ncut-english/`（由使用者站台的自訂網域自動帶出，經過 Cloudflare；**不要**在這個 repo 加 CNAME）。若改用別的網址，要一起改 `index.html` 的 `og:url`、`og:image` 和 `404.html` 的路徑。
 
-每次推送前把 `index.html` 兩個圖示連結的 `?v=` 換成新版本（例如 `20261126a`），推送成功後用它等部署完成：
+每次推送前把 `index.html` 兩個圖示連結的 `?v=` 換成新版本（例如 `20261126a`），推送成功後用它等部署完成（這個腳本放在上一層資料夾的 `scripts/`，不在 repo 裡）：
 
 ```bash
-bash D:/Claude/Claude-work/scripts/wait-for-portfolio-deploy.sh 20261126a 300 https://kungmengchien.uk/ncut-english/
+bash ../scripts/wait-for-portfolio-deploy.sh 20261126a 300 https://kungmengchien.uk/ncut-english/
 ```
 
 Cloudflare 會快取 HTML 約 10 分鐘、圖片和其他檔案約 4 小時，所以換了圖要換檔名或加新的 `?v=`。
