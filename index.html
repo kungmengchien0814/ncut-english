@@ -7,8 +7,8 @@
 <meta name="description" content="勤益科大語言中心 115-2 字彙測驗（英檢輔導A選課資格）練習：仿正式考卷的模擬考（選詞填空＋選擇題）、今日複習、選詞填空、選擇題、錯題本、單字卡、拼字、配對遊戲。非官方網站。">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#2f6fdb">
-<link rel="icon" href="favicon.svg?v=20261126a" type="image/svg+xml">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=20261126a">
+<link rel="icon" href="favicon.svg?v=20261228a" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=20261228a">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="zh_TW">
 <meta property="og:title" content="勤益 115-2 字彙測驗練習">
@@ -2950,13 +2950,15 @@ function drawItems() {
 }
 
 /* ---------- graduation threshold rules ---------- */
-// Checked against the Language Center pages on 2026-11-22. Update SESSIONS and CHECKED each semester.
-const CHECKED = "2026-11-22";
+// CHECKED: the whole page was compared with the Language Center pages. RECHECKED: only the sessions and the application steps were.
+// Update SESSIONS and both dates each semester.
+const CHECKED = "2026-11-22", RECHECKED = "2026-12-28";
 const LINK = {
   rules: "https://lgc.ncut.edu.tw/p/16-1029-3435.php?Lang=zh-tw",
   exam: "https://lgc.ncut.edu.tw/p/405-1029-95793,c82.php?Lang=zh-tw",
   result: "https://lgc.ncut.edu.tw/p/405-1029-97016,c82.php?Lang=zh-tw",
-  apply: "https://lgc.ncut.edu.tw/p/405-1029-13750,c82.php?Lang=zh-tw",
+  // The old notice (405-1029-13750) is gone; this is the yearly course guide, section 4 on page 2. Replace it each academic year.
+  apply: "https://lgc.ncut.edu.tw/var/file/29/1029/img/651297182.pdf#page=2",
   home: "https://lgc.ncut.edu.tw/"
 };
 const SESSIONS = [  // [label, English label, end time in Taiwan time (+08:00), time, room, English room]
@@ -3006,8 +3008,7 @@ function vRules() {
 
   <div class="rule"><h2>115-2 字彙測驗場次</h2>
     <table class="sess">${rows}</table>
-    ${nextSet ? `<div class="callout">⚠ 公告寫 1/19（三），但 2027/1/19 是星期二，去之前請先跟語言中心確認。</div>`
-      : `<div class="callout">這學期的場次都結束了，新場次請看${a("exam", "語言中心公告")}。</div>`}
+    ${nextSet ? "" : `<div class="callout">這學期的場次都結束了，新場次請看${a("exam", "語言中心公告")}。</div>`}
     <ul>
       <li>不用報名，帶<b>學生證</b>直接到教室考。</li>
       <li>每天最多考 2 次。</li>
@@ -3020,11 +3021,13 @@ function vRules() {
 
   <div class="rule"><h2>申請「英檢輔導A」選課資格</h2>
     <ol>
-      <li>到「學校首頁＞學生事務＞學生篇＞畢業門檻＞英檢輔導資格登錄」上傳英檢成績單。</li>
-      <li>資料填完後，下載申請資料，<b>Email 到 lgc02@ncut.edu.tw</b>。</li>
-      <li>語言中心審核通過，才有選課資格。</li>
+      <li>登入學校的「單簽 e 化平台 2.0」，到「學生事務＞學生專區＞學生篇＞畢業門檻＞英檢輔導資格登錄」，點「我要申請」，填好資料。</li>
+      <li>上傳<b>在校期間</b>考的英檢成績證明：四技 <b>2 份</b>、二技 <b>1 份</b>。要用正本拍照或掃描，<b>不收線上查詢的螢幕截圖</b>。</li>
+      <li>送出後要回去看審核狀態。如果被退件，補件或考完字彙測驗後，要<b>回系統重新送件</b>，狀態變回「未審核」才會重審；沒重新送件視同沒申請。</li>
+      <li>語言中心審核通過，才能在開學加退選期間選課。</li>
     </ol>
-    <p>通過字彙測驗的人，也要在 <b>115-2 開學前</b>上傳指定的英檢成績單，一樣要審核。操作步驟見${a("apply", "線上申請注意事項")}。</p>
+    <p>通過字彙測驗的人，也要在 <b>115-2 開學前</b>上傳指定的英檢成績單，一樣要審核。操作步驟見語言中心的${a("apply", "115 學年度大一英文課程說明（PDF）")}第四點「補救教學課程」，在第 2 頁。</p>
+    <p class="mut">114 學年度的說明還要把申請表 Email 到 lgc02@ncut.edu.tw，115 學年度的說明沒有寫這一步。要不要寄，以語言中心為準。</p>
   </div>
 
   <div class="rule"><h2>英檢輔導A 怎樣算通過</h2>
@@ -3043,11 +3046,11 @@ function vRules() {
       <li>${a("rules", "英文畢業門檻標準及輔導計畫作業要點")}</li>
       <li>${a("exam", "115-2 字彙測驗公告（含題庫下載）")}</li>
       <li>${a("result", "字彙測驗結果公告")}</li>
-      <li>${a("apply", "線上申請英檢輔導A選課資格注意事項")}</li>
+      <li>${a("apply", "115 學年度大一英文課程說明（PDF，第四點是英檢輔導A 的申請方式）")}</li>
       <li>${a("home", "語言中心首頁")}</li>
     </ul>
   </div>
-  </div><p class="note">本頁由同學整理，${CHECKED} 對照語言中心網頁。規定可能更新，一切以語言中心公告為準。</p>`;
+  </div><p class="note">本頁由同學整理，${CHECKED} 對照語言中心網頁；場次和申請步驟在 ${RECHECKED} 重新核對過。規定可能更新，一切以語言中心公告為準。</p>`;
   const en = () => `<div class="rules">
   <div class="rule"><h2>Do I need to take the vocabulary test?</h2>
     <ol>
@@ -3076,8 +3079,7 @@ function vRules() {
 
   <div class="rule"><h2>115-2 vocabulary test sessions</h2>
     <table class="sess">${rows}</table>
-    ${nextSet ? `<div class="callout">⚠ The notice lists Jan 19 as a Wednesday, but Jan 19, 2027 is a Tuesday. Check with the Language Center before you go.</div>`
-      : `<div class="callout">All sessions this semester are over. For new sessions, see the ${a("exam", "Language Center notice")}.</div>`}
+    ${nextSet ? "" : `<div class="callout">All sessions this semester are over. For new sessions, see the ${a("exam", "Language Center notice")}.</div>`}
     <ul>
       <li>No sign-up needed. Bring your <b>student ID</b> to the classroom.</li>
       <li>At most 2 attempts a day.</li>
@@ -3090,11 +3092,13 @@ function vRules() {
 
   <div class="rule"><h2>Applying for Tutoring A eligibility</h2>
     <ol>
-      <li>On the school homepage, go to 學生事務 (Student Affairs) › 學生篇 (Students) › 畢業門檻 (Graduation requirements) › 英檢輔導資格登錄 and upload your score report.</li>
-      <li>After filling in the form, download the application and <b>email it to lgc02@ncut.edu.tw</b>.</li>
-      <li>You can register for the course only after the Language Center approves it.</li>
+      <li>Log in to the school's 單簽 e 化平台 2.0 (single sign-on platform). Go to 學生事務 (Student Affairs) › 學生專區 (Student area) › 學生篇 (Students) › 畢業門檻 (Graduation requirements) › 英檢輔導資格登錄, click 我要申請 (Apply) and fill in the form.</li>
+      <li>Upload score reports from English tests you took <b>while enrolled</b>: <b>2</b> for four-year students, <b>1</b> for two-year students. Photograph or scan the original; <b>screenshots of online results are not accepted</b>.</li>
+      <li>Check the review status after you apply. If your application is returned, add what is missing or take the vocabulary test, then <b>submit it again in the system</b> so the status goes back to 未審核 (not yet reviewed). If you don't resubmit, it counts as not having applied.</li>
+      <li>Once the Language Center approves it, you can register for the course during the add/drop period.</li>
     </ol>
-    <p>If you passed the vocabulary test, you also need to upload the required score report <b>before 115-2 starts</b>, and it is reviewed the same way. For the steps, see the ${a("apply", "online application notes")}.</p>
+    <p>If you passed the vocabulary test, you also need to upload the required score report <b>before 115-2 starts</b>, and it is reviewed the same way. For the steps, see section 4 (補救教學課程) on page 2 of the ${a("apply", "academic year 115 freshman English course guide (PDF)")}.</p>
+    <p class="mut">The academic year 114 guide also asked students to email the application form to lgc02@ncut.edu.tw. The academic year 115 guide doesn't mention this step; ask the Language Center whether you still need to.</p>
   </div>
 
   <div class="rule"><h2>How to pass Tutoring A</h2>
@@ -3113,12 +3117,12 @@ function vRules() {
       <li>${a("rules", "English graduation requirement regulations")}</li>
       <li>${a("exam", "115-2 vocabulary test notice (with question bank download)")}</li>
       <li>${a("result", "Vocabulary test results")}</li>
-      <li>${a("apply", "Notes on applying online for Tutoring A eligibility")}</li>
+      <li>${a("apply", "Academic year 115 freshman English course guide (PDF; section 4 covers applying for Tutoring A)")}</li>
       <li>${a("home", "Language Center homepage")}</li>
     </ul>
     <p class="mut">The Language Center pages are in Chinese.</p>
   </div>
-  </div><p class="note">Compiled by a student and checked against the Language Center website on ${CHECKED}. Rules may change; the Language Center's announcements are what count.</p>`;
+  </div><p class="note">Compiled by a student and checked against the Language Center website on ${CHECKED}; the sessions and application steps were checked again on ${RECHECKED}. Rules may change; the Language Center's announcements are what count.</p>`;
   app.innerHTML = topbar(L("畢業門檻說明", "Graduation requirement")) + (lang === "en" ? en() : zh());
   bindGo();
 }
